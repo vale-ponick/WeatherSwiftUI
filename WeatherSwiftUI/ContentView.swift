@@ -7,13 +7,18 @@
 
 import SwiftUI
 
-struct ContentView: View {
+struct ContentView: View { // при нажатии кнопки -> текст меняется
+    @State private var city = "" // для хранениея sity
+    @State private var weatherText = "Enter city"
     var body: some View {
         VStack {
-            Image(systemName: "globe")
+            Image(systemName: "sun.max")
                 .imageScale(.large)
                 .foregroundStyle(.tint)
-            Text("Hello, world!")
+            TextField("Enter sity", text: $city)
+            Button("Find weather") { weatherText = "Weather in \(city) + 22'C"
+            }
+            Text(weatherText)
         }
         .padding()
     }
